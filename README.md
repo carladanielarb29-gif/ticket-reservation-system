@@ -10,7 +10,7 @@ The reasoning behind each design choice is in **[DECISIONS.md](./DECISIONS.md)**
 
 ## Screenshots
 
-Captured from the running app: real PostgreSQL and MongoDB, the compiled API and the production frontend build. The browser was set to UTC, so the times match the seed data in the brief.
+Captured from the app running with `docker compose up --build`. The browser was set to UTC, so the times match the seed data in the brief.
 
 | | |
 |---|---|
@@ -21,6 +21,20 @@ Captured from the running app: real PostgreSQL and MongoDB, the compiled API and
 | **409 handled** - someone else took 18 seats while the form was open; the message shows and availability refreshes to 2<br>![Conflict 409](docs/screenshots/09-conflict-409.png) | **Cancelled** - tickets released<br>![Reservation cancelled](docs/screenshots/10-reservation-cancelled.png) |
 | **Expired hold** - message and link back to the event<br>![Reservation expired](docs/screenshots/11-reservation-expired.png) | **Not found** - error state<br>![Event not found](docs/screenshots/12-event-not-found.png) |
 | **Sold-out tier** - reserve button disabled<br>![Sold out tier](docs/screenshots/13-sold-out-tier.png) | |
+
+### Running it and testing it
+
+**`docker compose up`** - all five services up, `db-setup` applied the migrations and the seed, and the API is healthy. The `Maintenance run` line is the background job marking the hold from the "Expired hold" screenshot as expired.
+
+![docker compose running](docs/screenshots/14-docker-compose-running.png)
+
+**`npm test`** - 158 backend and 117 frontend unit tests
+
+![Unit tests](docs/screenshots/15-unit-tests.png)
+
+**Integration tests in Docker** - real PostgreSQL and MongoDB, including the concurrency test
+
+![Integration tests](docs/screenshots/16-integration-tests.png)
 
 ---
 
@@ -95,7 +109,7 @@ A point-by-point check of the brief against this repo.
 ### Deliverables
 | Requirement | Status |
 |---|---|
-| `docker-compose up` starts Postgres, Mongo, backend (`:3000`) and frontend (`:5173`) | ✅ |
+| `docker-compose up` starts Postgres, Mongo, backend (`:3000`) and frontend (`:5173`) | ✅ verified, see screenshot 14 |
 | README: how to run, architecture, limitations | ✅ this file |
 | DECISIONS.md: what, why, alternatives for each decision | ✅ [DECISIONS.md](./DECISIONS.md) |
 
