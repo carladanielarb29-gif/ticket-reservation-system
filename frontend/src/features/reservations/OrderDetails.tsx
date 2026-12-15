@@ -20,7 +20,8 @@ export function OrderDetails({ order }: OrderDetailsProps) {
           </Typography>
         </Box>
         <Box>
-          Status: <Chip label={order.status === 'confirmed' ? 'Confirmed' : 'Processing'} color="success" size="small" />
+          Status:{' '}
+          <Chip label={order.status === 'confirmed' ? 'Confirmed' : 'Processing'} color="success" size="small" />
         </Box>
         <Box>
           {order.quantity} × {order.tier.name} for {order.event.name} -{' '}

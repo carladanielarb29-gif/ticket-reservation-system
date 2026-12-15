@@ -25,19 +25,24 @@ export function ExpiryCountdown({ expiresAt, onExpire }: ExpiryCountdownProps) {
   onExpireRef.current = onExpire;
 
   useEffect(() => {
-    let timer: ReturnType<typeof setInterval> | undefined;
-
-    const tick = () => {
+    const update = () => {
       const left = Math.max(0, deadline - Date.now());
       setRemainingMs(left);
-      if (left === 0) {
+      return left;
+    };
+
+    // Already past the deadline (e.g. the page was opened late): report it once, no timer needed.
+    if (update() === 0) {
+      onExpireRef.current?.();
+      return;
+    }
+
+    const timer = setInterval(() => {
+      if (update() === 0) {
         clearInterval(timer);
         onExpireRef.current?.();
       }
-    };
-
-    tick();
-    timer = setInterval(tick, 1000);
+    }, 1000);
     return () => clearInterval(timer);
   }, [deadline]);
 

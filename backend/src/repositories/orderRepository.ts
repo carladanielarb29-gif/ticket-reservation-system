@@ -59,7 +59,10 @@ export class OrderRepository {
   }
 
   async markConfirmed(orderId: string, confirmedAt: Date): Promise<void> {
-    await this.collection.updateOne({ _id: orderId, status: 'pending' }, { $set: { status: 'confirmed', confirmedAt } });
+    await this.collection.updateOne(
+      { _id: orderId, status: 'pending' },
+      { $set: { status: 'confirmed', confirmedAt } },
+    );
   }
 
   async findByReservationId(reservationId: string): Promise<OrderDocument | null> {

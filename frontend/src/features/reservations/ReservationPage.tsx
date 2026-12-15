@@ -38,7 +38,11 @@ export function ReservationPage() {
       </Button>
     );
     return parsed.status === 404 ? (
-      <ErrorState title="Reservation not found" message="We couldn't find a reservation with this link." action={home} />
+      <ErrorState
+        title="Reservation not found"
+        message="We couldn't find a reservation with this link."
+        action={home}
+      />
     ) : (
       <ErrorState title="Couldn't load your reservation" message={parsed.message} onRetry={refetch} action={home} />
     );
@@ -68,7 +72,9 @@ export function ReservationPage() {
   const handleCancel = async () => {
     try {
       await cancelReservation(actionArgs).unwrap();
-      dispatch(showNotification({ message: 'Reservation cancelled. The tickets have been released.', severity: 'info' }));
+      dispatch(
+        showNotification({ message: 'Reservation cancelled. The tickets have been released.', severity: 'info' }),
+      );
     } catch {
       // Rendered below from cancelState.error.
     }

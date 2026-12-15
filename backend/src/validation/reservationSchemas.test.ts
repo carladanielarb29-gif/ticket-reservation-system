@@ -17,7 +17,11 @@ function errorsFor(body: unknown) {
 
 describe('createReservationSchema', () => {
   it('accepts a valid body and trims strings', () => {
-    const result = createReservationSchema.parse({ ...valid, customerName: '  Ada  ', customerEmail: ' ada@example.com ' });
+    const result = createReservationSchema.parse({
+      ...valid,
+      customerName: '  Ada  ',
+      customerEmail: ' ada@example.com ',
+    });
     expect(result).toEqual({ ...valid, customerName: 'Ada' });
   });
 

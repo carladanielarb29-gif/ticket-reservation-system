@@ -5,9 +5,7 @@ function setup(alreadyApplied: string[]) {
   const { tx, runInTransaction } = createFakeTransactionRunner();
   const query = tx.query as jest.Mock;
   query.mockImplementation(async (sql: string) =>
-    sql.startsWith('SELECT id FROM schema_migrations')
-      ? { rows: alreadyApplied.map((id) => ({ id })) }
-      : { rows: [] },
+    sql.startsWith('SELECT id FROM schema_migrations') ? { rows: alreadyApplied.map((id) => ({ id })) } : { rows: [] },
   );
   return { runInTransaction, query };
 }

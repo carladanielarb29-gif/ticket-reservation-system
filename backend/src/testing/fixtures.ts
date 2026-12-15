@@ -84,8 +84,9 @@ export function createFakeDb(rows: unknown[] = [], rowCount = rows.length) {
 /** Runs the work immediately against a sentinel "transaction" so tests can check it was passed through. */
 export function createFakeTransactionRunner() {
   const tx = { query: jest.fn() } as unknown as Queryable;
-  const runInTransaction = jest.fn(<T>(work: (t: Queryable) => Promise<T>) => work(tx)) as unknown as TransactionRunner &
-    jest.Mock;
+  const runInTransaction = jest.fn(<T>(work: (t: Queryable) => Promise<T>) =>
+    work(tx),
+  ) as unknown as TransactionRunner & jest.Mock;
   return { tx, runInTransaction };
 }
 

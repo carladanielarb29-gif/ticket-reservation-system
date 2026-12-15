@@ -172,6 +172,14 @@ npm run test:integration
 | Backend integration (`backend/tests/integration`) | 1 | 20 |
 | Frontend (`frontend/src/**/*.test.tsx?`) | 25 | 117 |
 
+### Code quality
+
+```bash
+npm run lint           # ESLint (typescript-eslint, react-hooks) on backend and frontend
+npm run format:check   # Prettier
+npm run typecheck      # tsc --noEmit on both packages
+```
+
 ### Where the required scenarios are covered
 
 | Scenario | Integration (real DBs) | Unit |

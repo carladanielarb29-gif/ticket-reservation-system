@@ -7,9 +7,7 @@ import { z } from 'zod';
  */
 export function buildReservationFormSchema(maxQuantity: number) {
   const maxMessage =
-    maxQuantity === 0
-      ? 'This tier is sold out'
-      : `Only ${maxQuantity} ticket${maxQuantity === 1 ? '' : 's'} available`;
+    maxQuantity === 0 ? 'This tier is sold out' : `Only ${maxQuantity} ticket${maxQuantity === 1 ? '' : 's'} available`;
 
   return z.object({
     quantity: z

@@ -8,13 +8,7 @@ import type { ReservationRecord, ReservationRepository } from '../repositories/r
 import type { TierRepository } from '../repositories/tierRepository';
 import { calculateAvailable } from '../utils/availability';
 import { isUuid } from '../utils/uuid';
-import {
-  CURRENCY,
-  toOrderView,
-  toReservationView,
-  type OrderView,
-  type ReservationView,
-} from '../views/mappers';
+import { CURRENCY, toOrderView, toReservationView, type OrderView, type ReservationView } from '../views/mappers';
 
 export interface CreateReservationInput {
   eventId: string;

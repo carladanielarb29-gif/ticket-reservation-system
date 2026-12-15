@@ -18,7 +18,9 @@ function appThatThrows(error: unknown) {
 
 describe('error handling middleware', () => {
   it('renders AppErrors with their status, code and details', async () => {
-    const { app } = appThatThrows(new ConflictError('INSUFFICIENT_AVAILABILITY', 'Not enough', { available: 1, requested: 3 }));
+    const { app } = appThatThrows(
+      new ConflictError('INSUFFICIENT_AVAILABILITY', 'Not enough', { available: 1, requested: 3 }),
+    );
 
     const res = await request(app).post('/boom');
 

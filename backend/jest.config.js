@@ -11,11 +11,5 @@ module.exports = {
   testMatch: ['**/*.test.ts'],
   clearMocks: true,
   restoreMocks: true,
-  collectCoverageFrom: [
-    'src/**/*.ts',
-    '!src/**/*.test.ts',
-    '!src/testing/**',
-    '!src/index.ts',
-    '!src/scripts/**',
-  ],
+  collectCoverageFrom: ['src/**/*.ts', '!src/**/*.test.ts', '!src/testing/**', '!src/index.ts', '!src/scripts/**'],
 };

@@ -94,7 +94,8 @@ describe('ReservationForm', () => {
 
   it('lets the caller show server-side field errors', async () => {
     const form = setup({
-      onSubmit: (_values, { setFieldError }) => setFieldError('customerEmail', 'customerEmail must be a valid email address'),
+      onSubmit: (_values, { setFieldError }) =>
+        setFieldError('customerEmail', 'customerEmail must be a valid email address'),
     });
     await form.user.type(form.name(), 'Ada');
     await form.user.type(form.email(), 'ada@example.com');

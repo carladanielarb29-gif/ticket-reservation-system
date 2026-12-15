@@ -21,7 +21,13 @@ interface ReservationFormProps {
 
 const FORM_FIELDS: ReadonlyArray<FieldPath<ReservationFormValues>> = ['quantity', 'customerName', 'customerEmail'];
 
-export function ReservationForm({ maxQuantity, unitPriceCents, submitting = false, onSubmit, onCancel }: ReservationFormProps) {
+export function ReservationForm({
+  maxQuantity,
+  unitPriceCents,
+  submitting = false,
+  onSubmit,
+  onCancel,
+}: ReservationFormProps) {
   // Rebuilt when availability changes, e.g. after a 409 refreshes the tier.
   const schema = useMemo(() => buildReservationFormSchema(maxQuantity), [maxQuantity]);
 
@@ -46,7 +52,9 @@ export function ReservationForm({ maxQuantity, unitPriceCents, submitting = fals
   const quantity = watch('quantity');
   // Only quote a total for a quantity we could actually sell.
   const total =
-    Number.isInteger(quantity) && quantity > 0 && quantity <= maxQuantity ? formatPrice(quantity * unitPriceCents) : '—';
+    Number.isInteger(quantity) && quantity > 0 && quantity <= maxQuantity
+      ? formatPrice(quantity * unitPriceCents)
+      : '—';
 
   const submit = handleSubmit((values) =>
     onSubmit(values, {

@@ -23,7 +23,10 @@ function LocationProbe() {
   return <div data-testid="location">{location.pathname}</div>;
 }
 
-export function renderWithProviders(ui: ReactElement, { route = '/', path, store = setupStore(), ...options }: ProviderOptions = {}) {
+export function renderWithProviders(
+  ui: ReactElement,
+  { route = '/', path, store = setupStore(), ...options }: ProviderOptions = {},
+) {
   const user = userEvent.setup();
   const content = path ? (
     <Routes>
@@ -37,7 +40,9 @@ export function renderWithProviders(ui: ReactElement, { route = '/', path, store
   const result = render(
     <Provider store={store}>
       <ThemeProvider theme={theme}>
-        <MemoryRouter initialEntries={[route]} future={routerFuture}>{content}</MemoryRouter>
+        <MemoryRouter initialEntries={[route]} future={routerFuture}>
+          {content}
+        </MemoryRouter>
       </ThemeProvider>
     </Provider>,
     options,

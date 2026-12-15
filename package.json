@@ -7,9 +7,15 @@
     "postinstall": "npm --prefix backend install && npm --prefix frontend install",
     "test": "npm --prefix backend test && npm --prefix frontend test",
     "test:integration": "npm --prefix backend run test:integration",
-    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck"
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
+    "lint": "npm --prefix backend run lint && npm --prefix frontend run lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
   }
 }

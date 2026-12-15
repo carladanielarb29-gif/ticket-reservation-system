@@ -31,7 +31,11 @@ export function EventDetailPage() {
   if (error || !event) {
     const parsed = parseApiError(error);
     return parsed.status === 404 ? (
-      <ErrorState title="Event not found" message="This event doesn't exist or is no longer listed." action={backToEvents} />
+      <ErrorState
+        title="Event not found"
+        message="This event doesn't exist or is no longer listed."
+        action={backToEvents}
+      />
     ) : (
       <ErrorState title="Couldn't load this event" message={parsed.message} onRetry={refetch} action={backToEvents} />
     );
@@ -47,7 +51,11 @@ export function EventDetailPage() {
         <Typography variant="h4" component="h1" gutterBottom>
           {event.name}
         </Typography>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 1, sm: 3 }} sx={{ color: 'text.secondary', mb: 2 }}>
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={{ xs: 1, sm: 3 }}
+          sx={{ color: 'text.secondary', mb: 2 }}
+        >
           <Stack direction="row" spacing={1} alignItems="center">
             <CalendarMonthOutlinedIcon fontSize="small" aria-hidden />
             <Typography>{formatDateTime(event.startsAt)}</Typography>

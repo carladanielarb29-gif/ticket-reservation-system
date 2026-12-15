@@ -63,9 +63,7 @@ describe('ReservationDialog', () => {
 
   it('shows the API message for other errors', async () => {
     server.use(
-      http.post(api('/reservations'), () =>
-        apiError(404, 'NOT_FOUND', 'Ticket tier not found for this event'),
-      ),
+      http.post(api('/reservations'), () => apiError(404, 'NOT_FOUND', 'Ticket tier not found for this event')),
     );
     const { user } = renderDialog();
 

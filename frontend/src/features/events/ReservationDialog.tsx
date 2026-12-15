@@ -50,7 +50,13 @@ export function ReservationDialog({ eventId, tier, onClose }: ReservationDialogP
   };
 
   return (
-    <Dialog open onClose={isLoading ? undefined : onClose} fullWidth maxWidth="xs" aria-labelledby="reserve-dialog-title">
+    <Dialog
+      open
+      onClose={isLoading ? undefined : onClose}
+      fullWidth
+      maxWidth="xs"
+      aria-labelledby="reserve-dialog-title"
+    >
       <DialogTitle id="reserve-dialog-title">Reserve {tier.name}</DialogTitle>
       <DialogContent>
         <Typography color="text.secondary" sx={{ mb: 2 }}>
